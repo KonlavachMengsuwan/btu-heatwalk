@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; connect-src 'none'">
+<title>BTU Heatwalk · Field guide and image comparison</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#091820;--fg:#eef6f5;--quiet:#aac2c9;--mint:#78eed0;--amber:#ffbd80;--line:#294450;--box:#112732;--mono:Consolas,'Courier New',monospace}
+body{margin:0;background:var(--ink);color:var(--fg);font:17px/1.6 'Segoe UI',Arial,sans-serif}
+html{scroll-padding-top:22px}
+header,.intro,footer{max-width:1450px;margin:auto;padding-inline:5%}
+header,.brand,nav,.status,.controls,.toggles,footer{display:flex;align-items:center}
+header,footer,.controls{justify-content:space-between}
+header{height:74px;border-bottom:1px solid var(--line);font-size:15px}
+.brand{font-weight:650;gap:12px;letter-spacing:.01em}
+.brand svg{height:30px}
+nav{gap:26px}
+a{color:var(--mint);text-decoration-thickness:1px;text-underline-offset:4px}
+a:is(:hover,:focus-visible){color:white}
+nav a,.brand{text-decoration:none;color:var(--fg)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+.status,.eyebrow{font:600 12px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mint)}
+.status{gap:8px}.status:before{content:'';width:8px;height:8px;border-radius:50%;background:var(--mint)}
+.intro{display:grid;grid-template-columns: minmax(222px,26fr) minmax(0,74fr);gap:4%;padding-block:clamp(34px,6vh,84px) 48px;align-items:start}
+h1,h2,h3{line-height:1.13;text-wrap:balance}
+h1{font-size:clamp(46px,5vw,74px);margin:18px 0 23px;font-weight:650;letter-spacing:-.05em}
+p{margin:0 0 20px}
+.subtitle{color:var(--quiet);font-size:17px;line-height:1.5;margin:0 0 26px;max-width:340px}
+button,input{cursor:pointer;font:inherit;color:inherit}
+button{border:0;background:none;text-align:left}
+#scenes{display:grid;gap:1px}
+#scenes button{font-weight:550;font-size:16px;padding:13px 10px 13px 0;border-top:1px solid var(--line);display:flex;gap:14px;align-items:center;color:var(--quiet)}
+#scenes button span{font:14px var(--mono);color:#89a7b3}
+#scenes button[aria-pressed=true],#scenes button[aria-pressed=true] span,#scenes button:hover{color:var(--mint)}
+#scenes button[aria-pressed=true]:after{content:'→';margin-left:auto}
+#scenes button[aria-pressed=true]{border-color:var(--mint)}
+.viewer{min-width:0}
+.frame{--split:50%;position:relative;overflow:hidden;border-radius:10px;background:#102732;isolation:isolate;aspect-ratio:16/9;box-shadow:0 15px 40px #030e1666}
+.frame img{pointer-events:none;position:absolute;inset:0;width:100%;height:100%;user-select:none;display:block}
+#rgb{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.seam{pointer-events:none;position:absolute;height:100%;top:0;width:2px;left:var(--split);background:white;transform:translateX(-1px);box-shadow:0 1px 5px #0008}
+.seam:after{content:'↔';font:600 24px/42px 'Segoe UI',Arial,sans-serif;color:var(--ink);text-align:center;display:block;width:42px;height:42px;background:#f2fffc;border-radius:50%;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);box-shadow:0 3px 14px #0006}
+.frame:focus-within{outline:3px solid var(--mint);outline-offset:4px}
+#compare{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:ew-resize;touch-action:pan-y}
+.controls{margin:18px 0 16px;gap:14px;flex-wrap:wrap}
+.toggles{border:1px solid var(--line);border-radius:8px;padding:3px;gap:3px}
+.toggles button{font-weight:600;font-size:14px;line-height:1.45;border-radius:5px;padding:6px 13px;color:var(--quiet)}
+.toggles button[aria-pressed=true]{background:#24404b;color:white}
+.toggles button:hover{color:white}
+#position,.small{font:13px/1.5 var(--mono);color:var(--quiet)}
+#caption{font-size:16px;max-width:760px;margin:0;color:var(--quiet)}
+#caption strong{color:var(--fg)}
+.band{border-block:1px solid var(--line);background:#0d202a}
+.stats{max-width:1200px;margin:auto;padding:28px 5%;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;text-align:center}
+.stats strong{font-size:clamp(21px,2.4vw,36px);display:block;font-weight:600;letter-spacing:-.03em}
+.stats span{color:var(--quiet);font-size:15px}
+article{max-width:1000px;padding:4px 5% 80px;margin:auto;box-sizing:content-box}
+article p,article ul,article ol{max-width:850px;line-height:1.72}
+h2{font-size:clamp(32px,3.8vw,48px);letter-spacing:-.04em;border-top:1px solid var(--line);padding-top:48px;margin:65px 0 24px}
+h2:first-child{border:0;margin-top:8px}
+h3{font-size:27px;letter-spacing:-.02em;margin:40px 0 18px}
+li{margin:7px 0}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.48;margin:27px 0 20px}
+th,td{border-bottom:1px solid var(--line);padding:13px 14px;text-align:left;vertical-align:top}
+th{background:#102630;color:var(--mint);font-size:15px}
+td:first-child{font-weight:600}
+table:has(img){table-layout:fixed;border-spacing:8px;border-collapse:separate;width:calc(100% + 16px);margin:26px -8px 0}
+table:has(img) th,table:has(img) td{padding:0;background:none;border:0}
+article img{width:100%;height:auto;display:block;border-radius:6px}
+article p:has(img){max-width:none;margin:28px 0 12px}
+article p:has(>em:first-child){font-size:15px;color:var(--quiet);margin:4px 0 26px}
+article em{font-style:normal}
+article pre{padding:19px;border:1px solid var(--line);background:#07141a;overflow:auto;border-radius:7px;font-size:15px}
+article code{font-family:var(--mono);color:var(--mint);overflow-wrap:anywhere}
+.diagram{margin:28px 0 12px;padding:30px;background:var(--box);border-radius:10px;font-size:16px}
+.diagram b{color:var(--mint)}
+.steps{display:flex;align-items:center;justify-content:space-around;gap:18px;flex-wrap:wrap}
+.steps span{text-align:center}
+.steps small{display:block;color:var(--quiet);font-size:14px}
+.coverage{display:flex;height:24px;border-radius:4px;overflow:hidden;margin:17px 0}
+.coverage span{background:var(--mint);width:80.3675%}
+.coverage i{flex:1;background:repeating-linear-gradient(45deg,#2c4958,#2c4958 5px,#70909e 5px,#70909e 8px)}
+.flow{display:grid;grid-template-columns:1fr auto 1.65fr auto 1fr;gap:16px;align-items:center}
+footer{padding-block:28px;border-top:1px solid var(--line);font-size:14px}
+@media(min-width:1450px){header,.intro,footer{padding-inline:70px}}
+@media(max-width:920px){.intro{grid-template-columns:1fr;gap:24px}h1{font-size:46px;margin:8px 0 12px}h1 br{display:none}.subtitle{max-width:100%;margin-bottom:20px}#scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}#scenes button{font-size:15px}#scenes button[aria-pressed=true]:after{display:none}header{height:62px}nav{gap:14px}.status{display:none}}
+@media(max-width:640px){body{font-size:16px}nav a:nth-child(2){display:none}header{font-size:13px}#scenes{grid-template-columns:1fr 1fr;gap:1px 12px}#scenes button{padding:8px 0;gap:8px;font-size:14px}.intro{gap:16px;padding-block:26px}.controls{gap:10px;margin:12px 0}#position{font-size:11px}.seam:after{height:30px;width:30px;font-size:18px;line-height:30px}.stats{gap:10px;padding-block:20px}.stats strong{font-size:18px}.stats span{font-size:12px;line-height:1.3;display:block;margin-top:6px}.toggles button{font-size:13px;padding:5px 8px}table,th{font-size:13px}td,th{padding:9px 5px;overflow-wrap:anywhere}table:has(img) th{font-size:12px}h2{padding-top:34px;margin-top:42px}.diagram{font-size:13px;padding:16px}.flow{gap:7px;grid-template-columns:1fr auto 1.3fr auto 1fr}footer{font-size:12px}}
+</style>
+</head>
+<body id="top">
+<header>
+<a class="brand" href="#top"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32" fill="none" stroke="#78eed0" stroke-width="2.8" stroke-linecap="round"><path d="M3 16h6l4-11 5 22 4-11h7M3 9h3M26 23h3"/></svg> BTU Heatwalk</a>
+<nav aria-label="Sections"><a href="#the-hidden-contrast">Mission</a><a href="#from-flight-to-first-person">Methods</a><a href="#run-and-test">Run &amp; test</a></nav>
+<div class="status">Pilot08</div>
+</header>
+<main>
+<section class="intro" aria-label="Interactive game captures">
+<div>
+<div class="eyebrow">Cottbus &nbsp; / &nbsp; Field guide</div>
+<h1>BTU <br>Heatwalk</h1>
+<p class="subtitle">Which looks brighter, the crossing or the lawn? Drag the divider to compare RGB and thermal colours from the same viewpoint.</p>
+<div id="scenes" role="group" aria-label="Choose a viewpoint">
+<button aria-pressed="true"><span>01</span>On the path</button>
+<button aria-pressed="false"><span>02</span>From above</button>
+<button aria-pressed="false"><span>03</span>Campus map</button>
+<button aria-pressed="false"><span>04</span>Beyond coverage</button>
+</div>
+</div>
+<div class="viewer">
+<div class="frame" id="frame">
+<img id="ir" src="docs/screenshots/walk-thermal.png" alt="Thermal overview of the path">
+<img id="rgb" src="docs/screenshots/walk-rgb.png" alt="Visible image of the path">
+<span aria-hidden="true" class="seam" id="seam"></span>
+<input id="compare" aria-label="RGB share of the view" aria-describedby="caption" type="range" min="0" max="100" value="50">
+</div>
+<div class="controls"><div class="toggles" role="group" aria-label="Display mode">
+<button data-show="100" aria-pressed="false">RGB</button>
+<button data-show="50" aria-pressed="true">Compare</button>
+<button data-show="0" aria-pressed="false">Thermal</button>
+</div><output id="position" for="compare">50% RGB · 50% thermal</output></div>
+<p id="caption" aria-live="polite"><strong>On the path.</strong> Look at the horizon and the markers. They stay fixed when the ground colours change. No temperatures can be read from this image.</p>
+</div>
+</section>
+<div class="band"><div class="stats">
+<div><strong>221 × 221 m</strong><span>Campus scene</span></div>
+<div><strong>23,330 m²</strong><span>Approximate walking area</span></div>
+<div><strong>40 × 40 m</strong><span>Comparison area</span></div>
+</div></div>
+<article>
+<h2 id="the-hidden-contrast">The hidden contrast</h2>
+<ol>
+<li><strong>Predict.</strong> Before revealing the overview, press <strong>1</strong> for Crossing or <strong>2</strong> for Lawn.</li>
+<li><strong>Walk.</strong> Visit the markers in either order. The map can guide you, but you still walk the route.</li>
+<li><strong>Observe.</strong> Within 1.8 m of a marker, press <strong>T</strong> to enter thermal view if needed, then <strong>E</strong> to log its colour. Repeat at the second site.</li>
+<li><strong>Compare.</strong> Open the field notebook with <strong>Tab</strong>. It puts the RGB context, overview colours and your prediction together.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>At the first marker</th>
+<th>Field notebook after both visits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/screenshots/log-crossing.png" alt="Thermal view from inside the Crossing marker with the prompt to log the colour" /></td>
+<td><img src="docs/screenshots/field-notebook.png" alt="Notebook comparing the crossing and lawn with paired image samples and a prediction" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figure 2. In this playthrough the crossing looked brighter. The notebook reads each marker's stored colour, so looking at the sky or changing the daylight effect cannot change the comparison.</em></p>
+<div class="diagram steps" aria-label="Mission sequence"><span><b>Predict</b><small>Before the reveal</small></span> → <span><b>Walk</b><small>Either marker first</small></span> → <span><b>Log twice</b><small>Valid colour within reach</small></span> → <span><b>Compare</b><small>Then find a gap</small></span></div>
+<p><em>Figure 3. The mission allows either visit order. The display comparison handles equal brightness, and a missing colour cannot win.</em></p>
+<p>After both visits, open the thermal map and select a grey gap inside the mission square for the bonus. Press <strong>N</strong> to choose two other supported locations at least 5 m apart. A new pair lets you test a different prediction on the same survey.</p>
+<h2 id="where-the-walk-ends">Where the walk ends</h2>
+<p>The scene covers <strong>221 × 221 m</strong>. The ground connected to the start covers approximately <strong>23,330 m²</strong> of that 48,841 m² square. Buildings, obstructions, weak ground evidence and disconnected patches limit movement. The smaller thermal footprint places no further restriction on the walk.</p>
+<table>
+<thead>
+<tr>
+<th>A route across campus</th>
+<th>Choosing two sites inside the mission</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/screenshots/route.png" alt="Full map with a blue route to an open destination and an outline around the original mission" /></td>
+<td><img src="docs/screenshots/site-selector.png" alt="Close-up selection map with the first site marked on supported ground" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figure 4. Right-click on the full map to plan a walk. Site selection uses a different, closer map because the comparison needs evidence at both endpoints.</em></p>
+<p><img src="docs/figures/walk-area.svg" alt="Horizontal bar chart of connected walking area. At 40 m the area was 1,312.36 square metres, at 120 m it was 8,094.12 and at 221 m it was 23,329.68." /></p>
+<p><em>Figure 5. Each accepted navigation cell represents 0.04 m². Pilot08 keeps Pilot07’s 583,242 connected cells. These routes describe the game and should never guide travel on the real campus.</em></p>
+<h3 id="what-grey-means">What grey means</h3>
+<table>
+<thead>
+<tr>
+<th>Full RGB map</th>
+<th>Same map with thermal coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/screenshots/campus-rgb.png" alt="North-up RGB campus map showing ground beyond the mission square" /></td>
+<td><img src="docs/screenshots/campus-thermal.png" alt="Thermal map with a small coloured core in the original mission and a broad hatched area" /></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/edge-rgb.png" alt="A paved path beyond the thermal comparison area in RGB" /></td>
+<td><img src="docs/screenshots/edge-thermal.png" alt="The same path with grey stripes and a no thermal data message" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figure 6. Above, the same map scale in both modes. Below, the player stands outside the thermal footprint. Grey or hatching means <strong>no usable observation here</strong>. It says nothing about whether the ground was cool.</em></p>
+<div class="diagram"><b>Comparison grid</b> &nbsp; / &nbsp; 40,000 cells<div class="coverage"><span></span><i></i></div><b>32,147 supported</b> &nbsp; · &nbsp; 7,853 excluded or unsupported</div>
+<p><em>Figure 7. The 200 × 200 comparison grid has usable colour in about 80.4% of its cells. This percentage applies only to the 40 m square. Several display cells can refer to the same source pixel.</em></p>
+<h2 id="from-flight-to-first-person">From flight to first person</h2>
+<p>Three airborne products answer different questions. The RGB orthomosaic supplies visible ground detail. Classified laser returns supply terrain and evidence of objects above it. A reduced thermal overview supplies colours where registration and the comparison mask permit them.</p>
+<div class="diagram flow"><b>LiDAR</b><span>→</span><span>Ground and obstacles</span><span>→</span><strong>Walking camera</strong><b>RGB + LiDAR</b><span>→</span><span>Textures and geometry</span><span>→</span><strong>RGB scene</strong><b>Thermal</b><span>→</span><span>Colours and mask</span><span>→</span><strong>Overview and notebook</strong></div>
+<p><em>Figure 8. The two views use one camera. A separate lookup supplies the notebook so rendering effects never enter the comparison.</em></p>
+<h3 id="what-the-reconstruction-shows">What the reconstruction shows</h3>
+<table>
+<thead>
+<tr>
+<th>Junction from above</th>
+<th>Same virtual viewpoint in thermal mode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/screenshots/junction-rgb.png" alt="Virtual overhead view of the lawn and crossing, with the two sites marked" /></td>
+<td><img src="docs/screenshots/junction-thermal.png" alt="Overhead colour comparison with masked gaps on the same ground" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figure 9. The overhead views are virtual cameras in the game. A tree crown visible in RGB does not establish a thermal observation of the ground beneath it.</em></p>
+<table>
+<thead>
+<tr>
+<th>Curved building from above</th>
+<th>Ground view across the lawn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="docs/screenshots/curved-roof.png" alt="Roofline of a curved campus building from a virtual elevated viewpoint" /></td>
+<td><img src="docs/screenshots/courtyard.png" alt="Curved façade and paths viewed from under a tree" /></td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/canopy.png" alt="Zoomed view of a tree crown beside a wall" /></td>
+<td><img src="docs/screenshots/lawn.png" alt="Ground-level view of grass and the adjacent path" /></td>
+</tr>
+</tbody>
+</table>
+<p><em>Figure 10. Survey returns constrain shape and position. Reflections, leaf edges, grass blades, fine ground texture and virtual sunlight illustrate the scene. The light does not reconstruct the time of the flight.</em></p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>How it was made</th>
+<th>Where to be cautious</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ground</td>
+<td>The median height of eight nearby class 2 ground returns, followed by light smoothing</td>
+<td>Fine obstacles and abrupt height changes may be missed.</td>
+</tr>
+<tr>
+<td>Buildings</td>
+<td>Seven textured elevations use 50,107 laser returns. Measured points also constrain roof and wall geometry.</td>
+<td>Airborne surveys see roofs more easily than vertical walls. Sparse areas show holes or softened detail.</td>
+</tr>
+<tr>
+<td>Vegetation</td>
+<td>The renderer uses 889,106 context points, including 663,414 canopy candidates. Another 77,490 low-vegetation samples position grass detail.</td>
+<td>Species, individual leaf shapes and apparent trunk identities are uncertain.</td>
+</tr>
+<tr>
+<td>Movement</td>
+<td>An edge-connected mask limits walking. A* finds routes through the same permitted ground.</td>
+<td>An open game cell gives no assurance of physical access.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-well-do-the-layers-agree">How well do the layers agree?</h3>
+<p>For the expanded area, local RGB ground patterns were compared with colour from ground-classified LiDAR. A correction was fitted on 23 windows. Another 18 were kept out of the fit and used for the check below.</p>
+<p><img src="docs/figures/rgb-alignment.svg" alt="Before and after offsets for 18 held-out RGB windows. Median offset fell from 0.50 m to 0.19 m. Seventeen improved." /></p>
+<p><em>Figure 11. Each vertical pair represents one held-out window. The final window became slightly worse. These offsets describe relative RGB ground alignment. They cannot establish thermal accuracy, absolute positioning or roof alignment.</em></p>
+<p>The original mission uses separate ground-feature checks. Across nine checkpoints, the horizontal root mean square discrepancy between RGB and the thermal overview was about <strong>0.33 m</strong>. This favours comparing broad patches of paving and grass. A crisp-looking boundary on the screen can still be misplaced.</p>
+<h3 id="why-there-are-no-temperatures">Why there are no temperatures</h3>
+<p>The available thermal product is a reduced overview. The processing step selected nearby source samples and mapped the local 2nd to 98th percentile range into display colours. The game checks the marker’s validity, reads its stored colour and compares display luminance with Godot’s <code>Color.get_luminance()</code>. Changing the palette could change the apparent contrast.</p>
+<p>The original georeferenced thermal raster, calibration, units and capture time remain unverified. RGB timing is also uncertain, and simultaneous acquisition has not been established. Handheld thermal data were excluded. The exercise cannot establish surface or air temperatures, thermal comfort or a cause for the observed contrast.</p>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Keys or mouse</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Move and look</td>
+<td><strong>WASD</strong>, <strong>Shift</strong> to move faster, mouse or arrow keys</td>
+</tr>
+<tr>
+<td>Capture or release the pointer</td>
+<td>Click or <strong>Esc</strong></td>
+</tr>
+<tr>
+<td>Predict, switch layer, record, read notebook</td>
+<td><strong>1</strong> or <strong>2</strong>, <strong>T</strong>, <strong>E</strong>, <strong>Tab</strong></td>
+</tr>
+<tr>
+<td>Open map, set a route, clear it</td>
+<td><strong>P</strong>, right-click open ground, <strong>Backspace</strong></td>
+</tr>
+<tr>
+<td>Zoom by 2.5× while walking</td>
+<td><strong>F</strong></td>
+</tr>
+<tr>
+<td>Visit four virtual aerial viewpoints</td>
+<td><strong>B</strong> to enter or return, <strong>A/D</strong> to cycle</td>
+</tr>
+<tr>
+<td>Change RGB daylight, simplify graphics, reduce the overlay</td>
+<td><strong>V</strong>, <strong>L</strong>, <strong>H</strong></td>
+</tr>
+<tr>
+<td>Choose new sites after both logs, restart the original mission</td>
+<td><strong>N</strong>, <strong>R</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="run-and-test">Run and test</h2>
+<h3 id="without-the-campus-data">Without the campus data</h3>
+<p>Open <a href="index.html">index.html</a> locally to compare the four pairs. No installation, account or network connection is needed for the viewer. To check the runtime code with Godot 4.8, run these commands from the repository root with the Godot console executable available as <code>godot</code>.</p>
+<pre><code class="language-sh">godot --headless --path inspect --script res://test_core.gd
+godot --headless --path inspect --quit-after 6 -- --missing-test
+</code></pre>
+<p>The first check exercises the layer switch at two zoom levels, ties, reversed comparisons and missing colours. The second confirms the loader stops when data are absent. Both print a line beginning with <code>PASS</code> on success.</p>
+<h3 id="with-an-authorised-pilot08-data-pack">With an authorised Pilot08 data pack</h3>
+<p>Place the matching <code>tile</code> directory beside <code>inspect</code> in a separate local working copy. Import <a href="inspect/project.godot">inspect/project.godot</a> in Godot 4.8 stable and press <strong>F5</strong>. The project uses the Compatibility renderer. The loader checks the manifest and all 54 payloads by SHA-256. An absent or mismatched pack stops the walk with a <strong>Tile unavailable</strong> message.</p>
+<pre><code class="language-sh">godot --headless --path inspect --quit-after 12 -- --verify
+godot --path inspect --quit-after 320 -- --render-check
+</code></pre>
+<p>The graphical check writes local captures to a private directory one level above the repository. Keep them separate from the selected screenshots in this project.</p>
+<h3 id="release-checks">Release checks</h3>
+<table>
+<thead>
+<tr>
+<th>Test on the Windows reference system</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Camera and lens</td>
+<td>Position, orientation and zoom survived layer switches, map return and aerial return.</td>
+</tr>
+<tr>
+<td>Mission and routing</td>
+<td>Both visit orders, duplicate attempts, missing values, ties, custom pairs, reset and routes to all four edges passed.</td>
+</tr>
+<tr>
+<td>Data integrity</td>
+<td>All 40,000 comparison addresses matched the earlier trace. All 32,147 supported colours were preserved.</td>
+</tr>
+<tr>
+<td>Render repeatability</td>
+<td>All 38 test images matched the saved Pilot08 references byte for byte on the same system. Other hardware can render differently.</td>
+</tr>
+</tbody>
+</table>
+<p>The full survey processing workflow and private data pack are outside this repository. The public tests cover logic and safe failure. Reproducing the campus renders requires the matching pack.</p>
+<h2 id="source-guide">Source guide</h2>
+<ul>
+<li><a href="inspect/inspect.gd">Walking camera and observation logic</a> · <a href="inspect/hud.gd">HUD and notebook</a> · <a href="inspect/guide.gd">Route planner</a></li>
+<li><a href="inspect/tile.gdshader">Ground shader</a> · <a href="inspect/context.gdshader">Context points</a> · <a href="inspect/margin.gdshader">Surfaces</a></li>
+<li><a href="inspect/test_core.gd">Data-independent checks</a> · <a href="inspect/verify.gd">Full verification suite</a></li>
+</ul>
+<p><strong>Project scope.</strong> Pilot08 completes the first-person field exercise. A detailed Blender reconstruction or a calibrated thermal study would require additional work and independent checks. Neither is required to complete the mission.</p>
+</article>
+</main>
+<footer><span>BTU Heatwalk · Pilot08 · 19 December 2026</span><a href="#top">Back to the comparison ↑</a></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const scenes=[
+  ['walk','On the path','Look at the horizon and the markers. They stay fixed when the ground colours change. No temperatures can be read from this image.'],
+  ['junction','From above','Follow the crossing to the lawn. Only the coloured patches carry a thermal observation. These are virtual overhead views from the game.'],
+  ['campus','Campus map','Find the small mission square in the full campus. The RGB walk continues beyond it. Thermal colours are confined to supported ground inside it.'],
+  ['edge','Beyond coverage','The path is open in RGB. At the same spot the thermal layer shows hatching. A gap carries no information about how cool or warm the ground was.']
+];
+const slide=byId('compare');
+const sceneButtons=[...document.querySelectorAll('#scenes button')];
+const displayButtons=[...document.querySelectorAll('button[data-show]')];
+function display(value){
+  const n=Number(value);
+  slide.value=String(n);
+  byId('frame').style.setProperty('--split',n+'%');
+  byId('seam').hidden=(n===0 || n===100);
+  const label=n+'% RGB · '+(100-n)+'% thermal';
+  byId('position').textContent=label;
+  slide.setAttribute('aria-valuetext',label);
+  displayButtons.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.show)===(n===100?100:n===0?0:50))));
+}
+function selectScene(i){
+  const [key,title,explanation]=scenes[i];
+  for(const [id,kind] of [['ir','thermal'],['rgb','rgb']]){
+    byId(id).src='docs/screenshots/'+key+'-'+kind+'.png';
+    byId(id).alt=title+' — '+(id==='ir'?'thermal overview':'RGB');
+  }
+  sceneButtons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+  const headline=document.createElement('strong');
+  headline.textContent=title+'. ';
+  byId('caption').replaceChildren(headline,document.createTextNode(explanation));
+  display(50);
+}
+slide.addEventListener('input',()=>display(slide.value));
+sceneButtons.forEach((b,i)=>b.addEventListener('click',()=>selectScene(i)));
+displayButtons.forEach(b=>b.addEventListener('click',()=>display(b.dataset.show)));
+display(50);
+</script>
+</body>
+</html>

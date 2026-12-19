@@ -1,0 +1,21 @@
+config_version=5
+[application]
+config/name="BTU Heatwalk • Pilot 08 • 221 m"
+run/main_scene="res://inspect.tscn"
+config/features=PackedStringArray("4.5", "GL Compatibility")
+run/max_fps=90
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.66, 0.77, 0.83, 1)
+
+
+
+
+
+
