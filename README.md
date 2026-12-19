@@ -3,6 +3,8 @@
 **A first-person field exercise on the BTU Cottbus campus**  
 Pilot08 · Completed research prototype · 19 December 2026 · Godot 4.8
 
+**[Try the interactive RGB and thermal preview](https://konlavachmengsuwan.github.io/btu-heatwalk/)**
+
 Standing between a paved crossing and a lawn, **which one would you expect to look brighter in a thermal image?** Choose before you look. Then walk to both locations, switch views and see whether the colours support your prediction.
 
 | Visible light · RGB | Thermal overview · visual only |
@@ -11,7 +13,7 @@ Standing between a paved crossing and a lawn, **which one would you expect to lo
 
 *Figure 1. Press **T** and watch the ground change. The camera, lens and two markers stay in place. The buildings and trees provide context without receiving ground colours.*
 
-**Try it without Godot.** Download and extract this repository, then open [index.html](index.html) in a browser. Drag the divider across four pairs of real game captures. The viewer works offline. On GitHub, click a screenshot to inspect it at full size.
+Choose one of four scenes and drag the divider to compare RGB and thermal screenshots from the same camera position. The preview runs in your browser without Godot.
 
 **What is included.** This repository contains the Godot source, tests, figures and screenshot viewer. The playable campus requires a separate private Pilot08 data pack. The full walking experience is available in the original local build.
 
@@ -155,7 +157,7 @@ The original georeferenced thermal raster, calibration, units and capture time r
 
 ### Without the campus data
 
-Open [index.html](index.html) locally to compare the four pairs. No installation, account or network connection is needed for the viewer. To check the runtime code with Godot 4.8, run these commands from the repository root with the Godot console executable available as `godot`.
+[Open the live preview](https://konlavachmengsuwan.github.io/btu-heatwalk/) in your browser. For offline use, download and extract this repository, then open [index.html](index.html) locally. To check the runtime code with Godot 4.8, run these commands from the repository root with the Godot console executable available as `godot`.
 
 ```sh
 godot --headless --path inspect --script res://test_core.gd
