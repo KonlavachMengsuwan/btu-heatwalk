@@ -1,0 +1,36 @@
+# Share only the runtime text, documentation and reviewed illustrations.
+# Begin with an empty staging directory. Never add a survey or a local tile.
+/*
+!/.gitignore
+!/README.md
+!/index.html
+!/inspect/
+!/docs/
+/inspect/*
+!/inspect/*.gd
+!/inspect/*.gdshader
+!/inspect/*.gdshaderinc
+!/inspect/*.tscn
+!/inspect/project.godot
+/docs/*
+!/docs/figures/
+!/docs/screenshots/
+/docs/figures/*
+!/docs/figures/*.svg
+/docs/screenshots/*
+!/docs/screenshots/walk-rgb.png
+!/docs/screenshots/walk-thermal.png
+!/docs/screenshots/junction-rgb.png
+!/docs/screenshots/junction-thermal.png
+!/docs/screenshots/edge-rgb.png
+!/docs/screenshots/edge-thermal.png
+!/docs/screenshots/campus-rgb.png
+!/docs/screenshots/campus-thermal.png
+!/docs/screenshots/log-crossing.png
+!/docs/screenshots/field-notebook.png
+!/docs/screenshots/route.png
+!/docs/screenshots/courtyard.png
+!/docs/screenshots/curved-roof.png
+!/docs/screenshots/canopy.png
+!/docs/screenshots/lawn.png
+!/docs/screenshots/site-selector.png
